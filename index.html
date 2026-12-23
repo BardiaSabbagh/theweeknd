@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Weeknd, era by era</title>
+<meta name="claude:search" content="An unofficial fan site for The Weeknd. It opens on a solo portrait, then eight photo buttons, one per era from the 2011 mixtapes to Hurry Up Tomorrow. Tapping one presses it in and grows its photo to fill the screen. Each era has album covers, greatest and best-rated songs with YouTube links, tour photos and its own animated transition. Ends with a full discography list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Cormorant:ital,wght@1,500&family=Dela+Gothic+One&family=Gloock&family=IM+Fell+Double+Pica&family=Instrument+Sans:wght@400;600&family=Michroma&family=Monoton&display=swap">
+<style>
+:root{color-scheme:dark;--nav:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b0b0b;color:#f2f2f2;font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}a{color:inherit}
+h1,h2{font-weight:400;line-height:1.05;text-wrap:balance}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.layer{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--g);color:var(--i)}
+.live #stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.live .layer{position:absolute;inset:0;height:auto;min-height:0;visibility:hidden}
+html:not(.live) .era{height:auto}html:not(.live) .art{bottom:auto;height:100svh}
+img{display:block;max-width:100%}
+.live .layer.on{visibility:visible}
+.ph{position:absolute;inset:0;overflow:hidden}.ph img{position:absolute;left:0;top:0;width:1800px;height:990px;max-width:none;transform-origin:0 0}
+html:not(.live) .ph{bottom:auto;height:100svh}html:not(.live) .ph img{width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.layer>canvas,#edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.era>canvas{opacity:var(--ov,1)}
+.grain{position:absolute;inset:0;pointer-events:none}
+a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.song,.cover,.go,.hd a,#yrs a,#disc a{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}.song:active,.cover:active,#disc a:active{transform:scale(.97)}.go:active,.hd a:active,#yrs a:active{transform:scale(.93)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;align-items:center;gap:20px;padding:6px max(16px,3vw);color:var(--nav);transition:color .4s}
+nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}
+nav::before{content:"";position:absolute;z-index:-1;inset:0 0 -14px;background:linear-gradient(var(--ng,#000) 70%,transparent);opacity:var(--no,0)}
+nav>a{font-weight:600;white-space:nowrap}
+nav div{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:640px;margin-left:auto}
+nav div a{flex-direction:column;justify-content:center;align-items:stretch;gap:5px;font-size:13px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+nav i{display:block;height:3px;background:color-mix(in srgb,currentColor 32%,transparent);overflow:hidden}
+nav i::after{content:"";display:block;height:100%;background:currentColor;transform:scaleX(var(--f,0));transform-origin:0 0}
+@media(max-width:600px){nav>a{display:none}}
+#top{--g:#07070d;--i:#f6f3f0}
+#top img{position:absolute;right:0;top:0;width:min(100%,82svh);height:100%;object-fit:cover;object-position:50% 12%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+#top .glow{position:absolute;inset:0;background:radial-gradient(60% 80% at 78% 40%,#2b2e63,transparent)}
+#top::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#07070dd9)}
+#top .hd{position:absolute;z-index:2;left:max(16px,5vw);bottom:clamp(28px,8svh,84px);width:min(620px,100% - 32px)}
+#top h1{font:400 clamp(58px,11vw,164px)/.88 "Archivo Black",Impact,sans-serif;letter-spacing:-.05em;margin-bottom:20px}
+#top p{max-width:42ch;font-size:17px;margin-bottom:12px}
+#top .hd a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+@media(max-width:760px){#top img{width:100%;-webkit-mask-image:none;mask-image:none}#top::after{inset:35% 0 0;background:linear-gradient(transparent,#07070d 78%)}}
+#eras{--g:#0b0b0b;--i:#f4f4f4}
+#eras .hd{position:absolute;z-index:2;left:max(16px,3vw);right:max(16px,3vw);top:68px;display:flex;flex-wrap:wrap;gap:8px 48px;align-items:end;justify-content:space-between}
+#eras h2{font:400 clamp(34px,5vw,64px)/1 "Archivo Black",Impact,sans-serif;letter-spacing:-.04em}
+#strips{position:absolute;inset:clamp(170px,25svh,230px) 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+#strips a{position:relative;overflow:hidden;color:#fff;text-decoration:none;transition:transform .2s cubic-bezier(.3,0,.2,1),opacity .24s}
+#strips .ph{transition:filter .3s}
+@media(hover:hover){#strips a:hover .ph{filter:brightness(1.22)}#strips a:hover span{transform:rotate(180deg) translateY(8px)}}
+#strips a:active{transform:scale(.965)}
+/* press: the button dips and its neighbours step back, then the photo takes off */
+#strips.choosing a{transform:scale(.975);opacity:.38}
+#strips.choosing a.press{transform:scale(.9);opacity:1;transition:transform .26s cubic-bezier(.35,0,.15,1)}
+#strips a:focus-visible{outline-offset:-4px;outline-width:3px}
+#ghost{position:absolute;z-index:6;left:0;top:0;pointer-events:none;color:#fff;transform-origin:0 0;visibility:hidden}
+.lab small{position:absolute;z-index:1;top:0;left:0;right:0;padding:12px 0 34px;text-align:center;font-size:15px;font-weight:600;background:linear-gradient(#0009,transparent)}
+.lab b{position:absolute;left:0;right:0;bottom:0;padding:110px 0 18px;display:flex;justify-content:center;background:linear-gradient(transparent,#000c 60%)}
+.lab span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(15px,1.7vw,23px);font-weight:600;white-space:nowrap;transition:transform .25s}
+@media(max-width:760px){#strips{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));inset:166px 0 0}
+.lab b{padding:46px 12px 11px;justify-content:start}.lab span{writing-mode:horizontal-tb;transform:none!important;font-size:16px;line-height:1.2;white-space:normal}.lab small{text-align:start;padding:9px 12px 26px;font-size:14px}}
+</style>
+<nav aria-label="Eras"><a href="#top">The Weeknd</a><div id="yrs"></div></nav>
+<main id="track"><div id="stage">
+<section class="layer on" id="top"><div class="glow"></div>
+ <img src="img/hero.jpg" alt="The Weeknd on stage in a long black robe, looking up into the lights">
+ <div class="hd"><h1>The Weeknd</h1><p>Abel Tesfaye, from anonymous uploads in Toronto to the biggest stadiums on earth. This is his story, one era at a time.</p><a href="#eras">See the eras</a></div>
+</section>
+<section class="layer" id="eras">
+ <div class="hd"><h2>Eight eras, oldest first</h2><p>Pick one to step inside, or keep scrolling.</p></div>
+ <div id="strips"></div>
+</section>
+<style>
+.flow{position:relative;z-index:3}.live .flow{position:absolute;inset:0 0 auto;will-change:transform}
+.open{min-height:100svh;display:flex;align-items:end;padding:80px max(16px,5vw) clamp(20px,6svh,64px)}.live .open{min-height:var(--vh,100svh)}
+.tx{width:min(540px,100%);display:grid;gap:14px;font-size:17px}
+.era::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:var(--ov,1);background:linear-gradient(90deg,var(--g) 8%,color-mix(in srgb,var(--g) 70%,transparent) 34%,transparent 58%)}
+.era .grain{z-index:1}.shade{position:absolute;z-index:2;inset:0;background:var(--g);opacity:0;pointer-events:none}html:not(.live) .panel{background:var(--g)}
+.tx h2{font-family:var(--t);font-size:clamp(34px,var(--s,6vw),var(--m,84px))}.tx .yr{font-weight:600}
+.more{font-weight:600;color:var(--a)}
+.panel{padding:24px max(16px,5vw) clamp(56px,10svh,110px);display:grid;gap:clamp(56px,8vw,104px);max-width:1360px;margin:auto}
+.era h3{font:400 clamp(28px,3.6vw,46px)/1.08 var(--t2,var(--t));margin-bottom:14px}.era h4{margin:0;font-size:19px;line-height:1.25}
+.panel a{color:inherit;text-decoration:none}
+.panel .go{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-weight:600;color:var(--a);text-decoration:underline;text-underline-offset:4px}
+.go::before{content:"";border-left:10px solid;border-block:6px solid transparent}
+.album{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.cover{display:block;position:relative;overflow:hidden}.cover img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s}
+.panel a:hover img{transform:scale(1.045)}
+.about>a{display:block}.about p{max-width:60ch}.about .meta{color:var(--a);font-weight:600;margin-bottom:8px}
+.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:26px}
+.song{display:block;background:color-mix(in srgb,var(--i) 9%,var(--g))}
+.song .im{display:block;overflow:hidden}.song img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.song .bd{display:grid;gap:5px;padding:14px 16px 10px}.song small{font-size:14px;font-weight:600;color:var(--a)}.song p{font-size:15px;line-height:1.45}
+.one .song{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.one img{height:100%}.one .bd{align-content:center}
+.tour{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.tour img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:var(--p,50% 30%)}.tour p{max-width:46ch}
+.loose .songs{margin-top:8px}
+@media(max-width:760px){.era::after{background:linear-gradient(0deg,var(--g) 36%,color-mix(in srgb,var(--g) 78%,transparent) 48%,transparent 64%)}.tx{gap:10px;font-size:16px;line-height:1.45}
+.album,.tour{grid-template-columns:minmax(0,1fr)}.song,.one .song{display:grid;grid-template-columns:112px minmax(0,1fr)}.song img{height:100%;aspect-ratio:auto;min-height:150px}.song .bd{padding:12px 14px 6px}}
+#trilogy{--g:#0b0b0b;--i:#f1f1f1;--a:#bdbdbd;--t:"Archivo Black",sans-serif;--s:5.4vw;--m:72px}#trilogy h2{letter-spacing:-.04em;text-transform:lowercase}
+#kiss-land{--g:#02130f;--i:#dcfff2;--a:#1ff5b4;--t:"Dela Gothic One",sans-serif}#kiss-land h2{color:#1ff5b4}
+#beauty{--g:#170a05;--i:#ffe9d2;--a:#ff9a3d;--t:"IM Fell Double Pica",serif;--m:80px}
+#starboy{--g:#0a0620;--i:#fff;--a:#ff6b78;--t:"Anton",Impact,sans-serif;--s:12vw;--m:144px}#starboy h2{text-transform:uppercase;line-height:1.05;color:#ff2740;text-shadow:.035em .03em 0 #1d4dff}
+#melancholy{--g:#0a1119;--i:#dfe9f2;--a:#9fc0da;--t:"Cormorant",serif;--s:7.4vw;--m:104px}#melancholy h2{font-style:italic;font-weight:500;line-height:.92}
+#after-hours{--g:#1a0104;--i:#ffe8dc;--a:#ffb84d;--t:"Monoton",sans-serif;--t2:"Gloock",serif;--s:7vw;--m:88px}#after-hours h2{color:#ff4038;text-shadow:0 0 18px #ff2a2a99}
+#dawn-fm{--g:#04090f;--i:#e2f4ff;--a:#ffc27a;--t:"Michroma",sans-serif;--s:6vw;--m:74px}
+@media(min-width:761px){#tomorrow::after{background:linear-gradient(90deg,var(--g) 12%,color-mix(in srgb,var(--g) 62%,transparent) 34%,transparent 47%)}}
+#tomorrow{--g:#ffe9c4;--i:#381409;--a:#a8330d;--t:"Gloock",serif;--s:6.6vw;--m:90px}
+</style>
+<svg id="edge" style="z-index:5" aria-hidden="true"><path fill="none"/></svg>
+</div></main>
+
+<style>
+.end{position:relative;background:#ffe9c4;color:#381409;color-scheme:light}
+.end section,.end footer{padding:clamp(48px,8vw,112px) max(16px,5vw)}
+.end h2{font:400 clamp(32px,4.6vw,52px)/1.05 "Gloock",serif;margin-bottom:28px}
+.now{background:#e8501f;color:#fff6e6}
+.now ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}
+.now strong{display:block;font:400 clamp(40px,6vw,76px)/1 "Gloock",serif;margin-bottom:12px}
+.now li{font-size:17px}
+#disc a{display:grid;grid-template-columns:92px minmax(0,1.1fr) minmax(0,1.3fr);gap:14px 28px;align-items:center;padding:16px 0;border-top:1px solid #38140940;color:inherit;text-decoration:none}
+#disc img{width:92px;height:92px;object-fit:cover}#disc a:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#disc h3{font:400 clamp(24px,2.6vw,32px)/1.1 "Gloock",serif;margin-bottom:4px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-content:start;gap:8px 16px}.bar b{font-size:18px}.bar span{font-variant-numeric:tabular-nums}
+.bar i{flex:0 0 100%;height:18px;background:#3814091a}.bar u{display:block;height:100%;min-width:3px;background:#e8501f}
+.note{max-width:66ch;margin:-12px 0 32px}
+.end footer{background:#381409;color:#ffe9c4;display:grid;gap:14px;padding-block:44px}
+.end footer p{max-width:70ch}.end footer div{display:flex;flex-wrap:wrap;gap:4px 24px}.end footer a{min-height:44px;display:flex;align-items:center}
+@media(max-width:760px){.now ul{grid-template-columns:1fr}#disc a{grid-template-columns:92px minmax(0,1fr)}#disc .bar{grid-column:1/-1}}
+</style>
+<div class="end">
+<section class="now" id="now"><h2>Records he has broken</h2>
+<ul>
+<li><strong>5bn+</strong>Blinding Lights was the first song ever to pass five billion streams on Spotify.</li>
+<li><strong>30 songs</strong>He was the first artist with 30 songs past one billion Spotify streams each.</li>
+<li><strong>$1.3bn+</strong>The reported gross of the After Hours til Dawn stadium tour. Live Nation calls it the highest ever for a male artist, with over nine million tickets sold.</li>
+</ul></section>
+<section id="releases"><h2>His records, first to latest</h2><p class="note">Tap a record to open it on YouTube. Each bar is its most-streamed song, in approximate Spotify streams, December 2026.</p><div id="disc"></div></section>
+<footer><p>An unofficial fan site, not connected to The Weeknd, XO or Republic Records. Album covers and photographs belong to their owners. Tour figures: The Star / Asia News Network, November 2026. Billion-stream record: Complex.</p>
+<div><a href="https://www.theweeknd.com">Official site</a><a href="https://www.youtube.com/@TheWeeknd">YouTube</a><a href="#top">Back to the start</a></div></footer>
+</div>
+
+<script>
+{
+const rnd=n=>{let a=n;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+/* ---------- facts ---------- */
+const E=[
+{id:'trilogy',art:'trilogy',y:'2011',n:'The mixtapes',yr:'2011–2012',short:'The mixtapes',x:'Three free mixtapes in nine months, by a Toronto singer whose face hardly anyone had seen: House of Balloons, Thursday and Echoes of Silence. Slow, druggy R&B built on samples of Beach House and Siouxsie and the Banshees.',l:'Wicked Games, High for This, The Zone',f:'All three were reissued together as Trilogy in November 2012, with three new songs.',fx:'snow'},
+{id:'kiss-land',art:'kiss',y:'2013',n:'Kiss Land',yr:'September 2013',x:'The first studio album, and the sound of someone leaving home for the first time. Tour life becomes a horror film, set in neon and shaped by his love of directors like John Carpenter and David Cronenberg.',l:'Belong to the World, Live For, Wanderlust',f:'It reached number two on the Billboard 200, and has grown into a cult favourite.',fx:'rain'},
+{id:'beauty',art:'beauty',y:'2015',n:'Beauty Behind the Madness',yr:'August 2015',x:'The breakthrough. He teams up with pop architect Max Martin without cleaning up the subject matter, and ends the year as one of the biggest names in music.',l:'The Hills, Can’t Feel My Face, Often, Earned It',f:'Two number one singles, a Grammy for the album, and an Oscar nomination for Earned It.',fx:'ember'},
+{id:'starboy',art:'starboy',y:'2016',n:'Starboy',yr:'November 2016',x:'The hair is gone and so is the old persona. Fast cars, hard synths and two songs made with Daft Punk, in red and blue at full brightness.',l:'Starboy, I Feel It Coming, Party Monster, Die For You',f:'Die For You was a slow burner: it hit number one in 2023, over six years later, with an Ariana Grande remix.',fx:'star'},
+{id:'melancholy',art:'mdm',y:'2018',n:'My Dear Melancholy,',yr:'March 2018',x:'Six songs, about twenty minutes, released with almost no warning. A cold, close-up return to the heartbreak of the early tapes. Even the comma in the title feels like an unfinished letter.',l:'Call Out My Name, Try Me, I Was Never There',f:'French producer Gesaffelstein appears on two of the six tracks.',fx:'drop'},
+{id:'after-hours',art:'hours',y:'2020',n:'After Hours',yr:'March 2020',x:'One very bad night in a city of slot machines. A battered character in a red suit carries the videos, the live shows and the Super Bowl halftime set, over glittering eighties synths.',l:'Blinding Lights, Heartless, In Your Eyes, Save Your Tears',f:'Blinding Lights was the first song to pass five billion streams on Spotify.',fx:'spark'},
+{id:'dawn-fm',art:'dawn',y:'2022',n:'Dawn FM',yr:'January 2022',x:'You are stuck in traffic in a tunnel, the light is ahead, and the radio is easing you toward it. A concept album staged as a station for the afterlife, with Jim Carrey as the host.',l:'Take My Breath, Sacrifice, Out of Time, Less Than Zero',f:'Quincy Jones appears in a spoken interlude, and Oneohtrix Point Never helped shape the sound.',fx:'dust'},
+{id:'tomorrow',art:'tomorrow',y:'2025',n:'Hurry Up Tomorrow',yr:'January 2025',x:'The end of the trilogy that began with After Hours, partly inspired by the 2022 stadium show where he lost his voice. It was framed as a farewell to The Weeknd, until he had second thoughts.',l:'Timeless, São Paulo, Cry for Me, Open Hearts',f:'A companion film followed in May 2025, directed by Trey Edward Shults with Jenna Ortega and Barry Keoghan.',fx:'mote'}];
+
+
+const YT=id=>'https://www.youtube.com/watch?v='+id,YP=id=>'https://www.youtube.com/playlist?list='+id,YS=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent('The Weeknd '+n+' full album')+'&sp=EgIQAw%3D%3D';
+const G='Greatest song',B='Best rated',GB='Greatest and best rated';
+/* album: [title, meta, cover, link, description, songs]; song: [label, title, image, video id, description] */
+const X2={
+'trilogy':{al:[
+ ['House of Balloons','Mixtape, March 2011','hob',YS('House of Balloons'),'The debut, given away free online with no photo and no biography. Parties that have gone on too long, told in a high, aching voice over indie and post-punk samples. It redrew what R&B could sound like.',[[G,'Wicked Games','wicked','O1OTWCd40bc','A slow, bare plea for comfort from someone he knows won’t stay. It became his first official single in 2012.'],[B,'House of Balloons / Glass Table Girls','hobgtg','8ex38L8xtNI','Two songs in one: a widescreen Siouxsie and the Banshees sample, then a sudden drop into something far more sinister.']]],
+ ['Thursday','Mixtape, August 2011','thursday',YS('Thursday mixtape'),'Five months later, the story follows one woman who only gets one day of the week. Heavier drums, rock guitars and dub echoes push the sound further out.',[[G,'The Zone','zone','tfrWuiQ4QNc','Slow and rain-soaked, with a guest verse from Drake, the fellow Torontonian who helped spread the word.'],[B,'Lonely Star','lonely','6Vrbcl3VSr0','The opener. Big promises, bigger drums, and the first hint that Thursday is all she’ll get.']]],
+ ['Echoes of Silence','Mixtape, December 2011','echoes',YP('PL7tBPYQzCjeIUw9kG_AGc_azOLmvlI97U'),'The third mixtape in nine months and the coldest of the three. The party is over, the control is gone, and it closes on little more than voice and piano.',[[G,'D.D.','dd','9rdKTHjpXLQ','A fearless cover of Michael Jackson’s Dirty Diana. The comparisons have followed him ever since.'],[B,'Montreal','montreal','Zf5ZAUejCYU','Opens in French with a nod to sixties pop, then turns into one of his most graceful break-up songs.']]]],
+ tour:['tourmix','The first tour','The three mixtapes shared one run of shows, the 2012 Fall Tour. It promoted Trilogy, the November 2012 set that remastered all three and added three new songs.','50% 22%']},
+'kiss-land':{al:[['Kiss Land','Studio album, September 2013','kissland',YP('OLAK5uy_n1QQiwVYy7zoYTjG-r9QgJhKFtJDqXSag'),'His major-label debut takes the fear of being far from home and films it like a horror movie. Long, dense and strange, it puzzled some critics at first and is now a fan favourite.',[[G,'Kiss Land','kisssong','Wq6V9YpE1aE','The title track runs past seven minutes and splits in half: first the thrill of the road, then the paranoia.'],[B,'Wanderlust','wander','kygPUxOs03c','The brightest moment on a dark record, and an early sign of the disco and eighties pop to come.']]]],
+ tour:['tourkiss','The Fall','The Kiss Land tour: twenty-eight stops, starting in September 2013.','50% 40%'],
+ loose:[['Single, 2014','King of the Fall','kotf','ZXBcwyMUrcU','A cold, boastful one-off released to promote his 2014 tour of the same name, with ScHoolboy Q and Jhené Aiko.'],['With Ariana Grande, 2014','Love Me Harder','lmh','g5qU7p7yOY8','The duet that carried him onto pop radio and gave him his first US top ten hit.']]},
+'beauty':{al:[['Beauty Behind the Madness','Studio album, August 2015','bbtm',YS('Beauty Behind the Madness'),'The moment the whole world caught on. Half the album is as bleak as ever, the other half is built for arenas, and he makes both sound like the same person.',[[G,'The Hills','hills','yzTuBuRdAyA','A distorted, menacing late-night confession that somehow became a number one single.'],[B,'Can’t Feel My Face','cfmf','KEI4qSrkPAs','Pure Max Martin pop with a dark double meaning. Tied with The Hills as the album’s best rated.']]]],
+ tour:['tourbbtm','The Madness Fall Tour','His first arena tour, in late 2015, with fire to match the title.','50% 20%']},
+'starboy':{al:[['Starboy','Studio album, November 2016','starboy',YP('PLcWBL-talvl-OGbydCJ1kypRBBbq0Ij_v'),'He opens the title video by killing off his old self, then spends eighteen tracks enjoying the new one. Sleek electronic pop, trap and new wave, with Daft Punk at both ends.',[[GB,'Starboy','starsong','34Na4j8AVgA','With Daft Punk. Part flex, part warning about what fame does to people, and one of the most-streamed songs of all time.']]]],
+ tour:['tourstar','Legend of the Fall','The world tour ran from February to December 2017.','50% 45%'],
+ loose:[['With Kendrick Lamar, 2018','Pray for Me','pray','XR7Ev14vUh8','A tense, drum-driven single from the Black Panther soundtrack, released in February 2018.']]},
+'melancholy':{al:[['My Dear Melancholy,','EP, March 2018','mdm','https://music.youtube.com/browse/MPREb_EDLFWjOFE2B','Six tracks of heartbreak with no radio single in mind. After two years of bright lights, he goes back to the dark room, now with better equipment.',[[GB,'Call Out My Name','comn','M4ZoCHID9GI','A huge, slow waltz about giving someone everything and being left with nothing. The vocal is among his rawest.']]]],
+ tour:['tourmdm','Asia Tour','Seven shows across Asia in late 2018.','50% 25%']},
+'after-hours':{al:[['After Hours','Studio album, March 2020','afterhours','https://music.youtube.com/browse/MPREb_8dfTqGvJbd3','A break-up album staged as one long, bloody night out. New wave synths meet his old gloom, and it became the sound of 2020.',[[GB,'Blinding Lights','blinding','4NRXx6U8ABQ','A sprint through empty streets at 171 beats a minute. The most-streamed song in Spotify’s history.']]]],
+ tour:['tourah','After Hours til Dawn','Planned for 2020, delayed by the pandemic, and finally opened in Philadelphia in July 2022. It ran until November 2026.','50% 55%'],
+ loose:[['With Swedish House Mafia, 2021','Moth to a Flame','moth','u9n7Cw-4_HQ','Icy, slow-building dance music about an ex who can’t stay away, released in October 2021.']]},
+'dawn-fm':{al:[['Dawn FM','Studio album, January 2022','dawnfm',YS('Dawn FM'),'He aged himself decades for the cover and set the album inside a radio station for souls in limbo. Seamless, funny and surprisingly hopeful, it plays best from start to finish.',[[G,'Is There Someone Else?','someone','1XqIWr_WqM4','A silky, suspicious slow burner that grew into the album’s biggest song, with a video a year after release.'],[B,'Take My Breath','tmb','rhTl_OyehF8','The first single: a sleek disco thriller, stretched out into a full dancefloor epic on the album.']]]],
+ tour:['tourdawn','After Hours til Dawn','Both albums shared one stadium show, set in a ruined city.','50% 35%'],
+ loose:[['With Metro Boomin and 21 Savage, 2022','Creepin’','creepin','61ymOWwOwuk','A faithful remake of Mario Winans’ I Don’t Wanna Know, from Metro Boomin’s Heroes & Villains.'],['With Playboi Carti and Madonna, 2023','Popular','popular','vt0i6nuqNEo','A sharp little song about needing to be seen, from his HBO series The Idol.'],['With JENNIE and Lily-Rose Depp, 2023','One of the Girls','ootg','f1r0XZLNlGQ','Another song from The Idol. It took off long after the show ended and is now one of his biggest ever.']]},
+'tomorrow':{al:[['Hurry Up Tomorrow','Studio album, January 2025','hut',YS('Hurry Up Tomorrow'),'A sprawling finale about fame, faith and exhaustion. It ends the trilogy, and its last notes lead back to the very first mixtape.',[[G,'Timeless','timeless','rVORdn4Xpzk','With Playboi Carti. A cool, floating victory lap and the album’s breakout hit.'],[B,'Open Hearts','open','ZF3QL55MlpQ','A racing synth-pop rush about daring to fall in love again. Tied for best rated with The Abyss, his duet with Lana Del Rey.']]]],
+ tour:['tourhut','After Hours til Dawn, continued','From 2025 the stadium show was rebuilt around this album’s songs.','50% 35%']}};
+const img=(n,a)=>`<img src="img/${n}.jpg" alt="${a}" loading="lazy" decoding="async">`;
+const songC=([k,t,i,v,d])=>`<a class="song" href="${YT(v)}" target="_blank" rel="noopener"><span class="im">${img(i,'')}</span><div class="bd"><small>${k}</small><h4>${t}</h4><p>${d}</p><span class="go">Watch on YouTube</span></div></a>`;
+const panel=id=>{const e=X2[id];return`<div class="panel">${e.al.map(([t,m,c,u,d,ss])=>`<article class="album"><a class="cover" href="${u}" target="_blank" rel="noopener" aria-label="${t} on YouTube">${img(c,t+' cover')}</a><div class="about"><a href="${u}" target="_blank" rel="noopener"><h3>${t}</h3></a><p class="meta">${m}</p><p>${d}</p><a class="go" href="${u}" target="_blank" rel="noopener">Play the ${/EP/.test(m)?'EP':/Mix/.test(m)?'mixtape':'album'} on YouTube</a><div class="songs${ss.length<2?' one':''}">${ss.map(songC).join('')}</div></div></article>`).join('')}${e.loose?`<section class="loose"><h3>Also from this era</h3><p>Songs that never appeared on his own albums.</p><div class="songs${e.loose.length<2?' one':''}">${e.loose.map(songC).join('')}</div></section>`:''}<div class="tour" style="--p:${e.tour[3]}">${img(e.tour[0],'The Weeknd, '+e.tour[1])}<div><h3>${e.tour[1]}</h3><p>${e.tour[2]}</p></div></div></div>`};
+
+const $=s=>document.querySelector(s),stage=$('#stage'),edge=$('#edge'),ep=edge.firstElementChild;
+/* one photo per era, used by both the button and the full screen, with the pixel position of his face */
+const FACE={"trilogy": [1166, 568], "kiss-land": [1007, 376], "beauty": [1203, 561], "starboy": [1120, 357], "melancholy": [1227, 307], "after-hours": [1069, 558], "dawn-fm": [1303, 547], "tomorrow": [1046, 605]},IW=1800,IH=990;
+const ph=(id,a='')=>`<div class="ph"><img src="img/era-${id}.jpg" alt="${a}" draggable="false"></div>`;
+$('#yrs').innerHTML=E.map(e=>`<a href="#${e.id}" aria-label="${e.n}, ${e.y}"><i></i>${e.y}</a>`).join('');
+$('#strips').className='lab';$('#strips').innerHTML=E.map(e=>`<a href="#${e.id}">${ph(e.id)}<small>${e.y}</small><b><span>${e.n}</span></b></a>`).join('');
+edge.insertAdjacentHTML('afterend','<div id="ghost" class="lab" aria-hidden="true"></div>');
+edge.insertAdjacentHTML('beforebegin',E.map(e=>`<section class="layer era" id="${e.id}">${ph(e.id,'The Weeknd, '+e.n+' era')}<canvas data-fx="${e.fx}"></canvas><div class="grain"></div><div class="shade"></div><div class="flow"><div class="open"><div class="tx"><p class="yr">${e.yr}</p><h2>${e.n}</h2><p>${e.x}</p><p class="more">Keep scrolling for the music</p></div></div>${panel(e.id)}</div></section>`).join(''));
+const top=5.73,num=v=>v>=1?v.toFixed(2)+' billion':Math.round(v*1000)+' million';
+const best=[[.87,.176,.142],[.158],[3.26],[4.94],[2.58],[5.73],[1.17],[1.80]];
+const rec=E.flatMap((e,i)=>X2[e.id].al.map((a,k)=>[a,best[i][k]]));
+$('#disc').innerHTML=rec.map(([[t,m,c,u,,ss],v])=>`<a href="${u}" target="_blank" rel="noopener">${img(c,'')}<div><h3>${t}</h3><p>${m}</p></div><div class="bar"><b>${ss[0][1]}</b><span>${num(v)}</span><i><u style="width:${(v/top*100).toFixed(1)}%"></u></i></div></a>`).join('');
+
+/* film grain tile */
+{const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d'),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=110}g.putImageData(d,0,0);const u=`url(${c.toDataURL()})`;document.querySelectorAll('.grain').forEach((e,i)=>{e.style.backgroundImage=u;e.style.opacity=`calc(var(--ov,1)*${[.14,.05,.1,.04,.06,.06,.05,.03][i]})`})}
+
+/* ---------- transitions: each returns the clip shape of the incoming era ---------- */
+const cl=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const rect=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}Z`;
+const q=rnd(77),bands=Array.from({length:30},()=>[q(),q()>.5]),cols=Array.from({length:29},()=>q());
+const strips=$('#strips'),ghost=$('#ghost');
+const box=e=>{const b=e.getBoundingClientRect(),o=stage.getBoundingClientRect();return[b.left-o.left,b.top-o.top,b.width,b.height]};
+/* where the photo sits: centred on his face inside a button, beside the text on wide screens, above it on phones */
+const lim=(v,a)=>Math.min(0,Math.max(a,v));
+const inBtn=(id,w,h)=>{const[x,y]=FACE[id],S=Math.max(w/IW,h/IH)*(w<h?1:1.35);return[lim(w/2-x*S,w-IW*S),lim(h*.46-y*S,h-IH*S),S]};
+const inFull=(id,w,h)=>{const[x,y]=FACE[id];if(w>760&&w>h)  {const S=Math.max(w/IW,h/IH);return[w-IW*S,lim(h*.45-y*S,h-IH*S),S]}const k=h*.7,S=Math.max(w/IW,k/IH);return[lim(w/2-x*S,w-IW*S),lim(k*.45-y*S,k-IH*S),S]};
+const zoom=([l,t,S],z,w,h)=>[w/2+(l-w/2)*z,h/2+(t-h/2)*z,S*z];
+const put=(im,[l,t,S])=>im.style.transform=`translate(${l.toFixed(2)}px,${t.toFixed(2)}px) scale(${S.toFixed(5)})`;
+const face=(el,w,h)=>{const f=inFull(el.id,w,h),[x,y]=FACE[el.id];return[f[0]+x*f[2],f[1]+y*f[2]]};
+const TR=[
+ {c:'#fff',w:0,f(w,h,p){const top=box(strips)[1],t=io(cl(p*1.7-.7));let d=t>0?rect(0,top*(1-t),w,top*t+1):'';[...strips.children].forEach((c,i)=>{const[x,y,a,b]=box(c),t=io(cl(p*1.7-i*.09));if(t>0)d+=rect(x-.5,y+b*(1-t),a+1,b*t+.5)});return d}},
+ {c:'#fff',w:0,f(w,h,p,el,out,n=0){const[x,y,a,b]=box(strips.children[n]),t=io(p);return rect(mix(x,0,t),mix(y,0,t),mix(a,w,t),mix(b,h,t))}},
+ {c:'#1ff5b4',w:3,f(w,h,p){const a=io(cl(p/.35)),b=io(cl((p-.3)/.7)),H=3+b*h;return rect(w/2-a*w/2,h/2-H/2,a*w,H)}},
+ {c:'#ff8a26',w:12,c2:1,f(w,h,p,el){const[x,y]=face(el,w,h),R=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))*1.35,t=Math.pow(p,1.7);let d='';for(let i=0;i<120;i++){const a=i/120*6.2832,n=1+.13*Math.sin(a*5+p*3)+.08*Math.sin(a*11-p*5)+.05*Math.sin(a*23)+.03*Math.sin(a*41+p*9);d+=(i?'L':'M')+(x+Math.cos(a)*R*t*n).toFixed(1)+' '+(y+Math.sin(a)*R*t*n).toFixed(1)}return d+'Z'}},
+ {c:'#fff',w:3,f(w,h,p){const k=h*.3,t=io(p),W=t*(w/2+k),B=(c,z)=>`M${c-z+k} 0H${c+z+k}L${c+z-k} ${h}H${c-z-k}Z`;let d=B(w/2,W);for(const[g,z]of[[.09,.02],[.17,.01]]){const m=Math.sin(Math.PI*cl(p))*w;d+=B(w/2-W-g*m,z*m)+B(w/2+W+g*m,z*m)}return d}},
+ {c:'#bfe0fb',w:3,f(w,h,p){const n=cols.length-1,y=cols.map(v=>h*1.03*Math.pow(p,.7+v*1.9)),s=w/n;let d=`M0 -5V${y[0]}`;for(let i=1;i<=n;i++)d+=`C${(i-.5)*s} ${y[i-1]} ${(i-.5)*s} ${y[i]} ${i*s} ${y[i]}`;return d+`V-5Z`}},
+ {c:'#ffb84d',w:4,f(w,h,p){const n=w<700?5:7,s=w/n;let d='';for(let i=0;i<n;i++){const t=io(cl(p*1.65-i*.65/(n-1)));if(t>0)d+=rect(i*s-.5,i%2?h-h*t:0,s+1,h*t)}return d}},
+ {c:'#ffc27a',w:1.5,f(w,h,p){const s=h/bands.length;let d='';bands.forEach(([v,r],i)=>{const t=io(cl((p-v*.55)/.45)),z=t*w;if(t>0)d+=rect(r?w-z:0,i*s-.5,z,s+1)});return d}},
+ {c:'#fffbe0',w:26,c2:1,f(w,h,p,el,out){const[x,y]=face(out,w,h),r=Math.pow(p,1.6)*Math.hypot(Math.max(x,w-x),Math.max(y,h-y))+1;return`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`}}];
+
+/* ---------- particles ---------- */
+const FX={snow:[70,()=>({vx:.2,vy:.7,s:1.6,c:'#fff',a:.6})],rain:[130,()=>({vx:-1.2,vy:15,l:20,s:1.2,c:'#a9ffe4',a:.4})],ember:[80,()=>({vx:.7,vy:-1.7,s:2.1,c:'#ffb04a',a:.9,w:1})],star:[26,()=>({vx:0,vy:0,s:1.6,c:'#fff',a:.9,t:1})],drop:[50,()=>({vx:0,vy:2.6,l:9,s:2,c:'#dff1ff',a:.34})],spark:[60,()=>({vx:.15,vy:-.35,s:2.4,c:'#ffc861',a:.8,t:1})],dust:[60,()=>({vx:-.5,vy:.1,s:1.4,c:'#dff6ff',a:.6,t:1})],mote:[50,()=>({vx:.25,vy:-.45,s:2.4,c:'#fff',a:.9,t:1})]};
+const L=[...document.querySelectorAll('.layer')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sys=L.map(l=>{const c=l.querySelector(':scope>canvas');if(!c)return null;const[n,m]=FX[c.dataset.fx];return{c,g:c.getContext('2d'),p:Array.from({length:n},()=>({...m(),x:Math.random(),y:Math.random(),k:.5+Math.random(),o:Math.random()*6.28}))}});
+const tick=(s,W,H,t,dt)=>{const{c,g}=s;if(c.width!=W||c.height!=H){c.width=W;c.height=H}g.clearRect(0,0,W,H);for(const p of s.p){p.x+=(p.vx*p.k+(p.w?Math.sin(t/500+p.o)*.6:0))*dt/W;p.y+=p.vy*p.k*dt/H;p.x=(p.x+1)%1;p.y=(p.y+1)%1;const x=p.x*W,y=p.y*H;g.globalAlpha=p.a*(p.t?.35+.65*Math.abs(Math.sin(t/900+p.o)):1);g.fillStyle=g.strokeStyle=p.c;if(p.l){g.lineWidth=p.s;g.beginPath();g.moveTo(x,y);g.lineTo(x-p.vx*p.l/p.vy,y-p.l*p.k);g.stroke()}else{g.beginPath();g.arc(x,y,p.s*p.k,0,6.3);g.fill()}}};
+
+/* ---------- scroll engine ----------
+   Each layer holds while its own content scrolls (1:1 with the page), then hands over to the next in one screen of scroll. */
+const bars=[...document.querySelectorAll('#yrs i')],track=$('#track'),root=document.documentElement,flows=L.map(l=>l.querySelector('.flow')),shades=L.map(l=>l.querySelector('.shade'));
+const INK=['#fff','#fff','#fff','#eafff8','#fff3e0','#fff','#fff','#fff','#fff','#381409'],GND=L.map(l=>getComputedStyle(l).getPropertyValue('--g').trim());
+const DIP=250,GROW=720;let ghostN=-1;
+let H=1,W=1,over=[],start=[],hold=[],cur=0,s=null,last=0,jump=null;
+const measure=()=>{W=stage.clientWidth;H=stage.clientHeight;[...strips.children].forEach((c,k)=>put(c.querySelector('img'),inBtn(E[k].id,c.offsetWidth,c.offsetHeight)));root.style.setProperty('--vh',H+'px');let y=0;L.forEach((l,i)=>{over[i]=flows[i]?Math.max(0,flows[i].offsetHeight-H)/H:0;hold[i]=i==0?.12:i==1?.8:over[i]+.75;start[i]=y;y+=hold[i]+1});const h=Math.round(y*H)+'px';if(track.style.height!=h){const keep=s!==null&&at?[at[0],at[1]]:null;track.style.height=h;if(keep)scrollTo({top:track.offsetTop+(start[keep[0]]+Math.min(keep[1],hold[keep[0]]+1))*H,behavior:'instant'})}};
+let at=null;
+const pos=i=>track.offsetTop+(start[i]+(i?i==1?.3:.12:0))*H;
+const go=(id,b='smooth')=>{const i=L.findIndex(l=>l.id==id);if(i<0||still)return document.getElementById(id)?.scrollIntoView({behavior:still?'auto':b});scrollTo({top:pos(i),behavior:b})};
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();const id=a.hash.slice(1),i=L.findIndex(l=>l.id==id);
+ if(!still&&a.parentElement.id=='strips'&&!jump){jump={i,n:i-2,t:performance.now()+DIP};strips.classList.add('choosing');a.classList.add('press');navigator.vibrate?.(8)}else go(id,Math.abs(i-cur)<1.6?'smooth':'auto');
+ history.replaceState(null,'','#'+id)});
+if(!still){
+ root.classList.add('live');measure();
+ const ro=new ResizeObserver(measure);ro.observe(stage);flows.forEach(f=>f&&ro.observe(f));
+ addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d||e.metaKey||e.altKey||e.ctrlKey)return;const n=Math.round(cur)+d;if(L[n]){e.preventDefault();go(L[n].id,'auto')}});
+ /* keyboard focus inside an era: bring the page to it */
+ stage.addEventListener('scroll',()=>{stage.scrollTop=0;stage.scrollLeft=0});
+ L.forEach((l,i)=>{l.addEventListener('scroll',()=>l.scrollTop=0);flows[i]?.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const y=e.target.getBoundingClientRect().top-flows[i].getBoundingClientRect().top;scrollTo({top:track.offsetTop+(start[i]+.2)*H+Math.max(0,Math.min(over[i]*H,y-H*.3)),behavior:'instant'})})});
+ const frame=t=>{
+  requestAnimationFrame(frame);
+  const dt=Math.min(3,(t-last)/16.7||1);last=t;
+  const goal=(scrollY-track.offsetTop)/H;
+  if(s===null||Math.abs(goal-s)>2.5||Math.abs(goal-s)<.0004)s=goal;else s+=(goal-s)*(1-Math.pow(.78,dt));
+  let i=0;while(i<L.length-1&&s>=start[i+1])i++;
+  let p=i<L.length-1?cl(s-start[i]-hold[i]):0,nx=i+1,tr=TR[i],n=0;at=[i,s-start[i]];
+  const end=start[L.length-1]+hold[L.length-1],past=s>end+.35;
+  if(jump){i=1;nx=jump.i;n=jump.n;tr=TR[1];p=cl((t-jump.t)/GROW);if(p>=1){const g=pos(jump.i);jump=null;strips.classList.remove('choosing');strips.querySelector('.press')?.classList.remove('press');scrollTo({top:g,behavior:'instant'});s=(g-track.offsetTop)/H;at=[nx,s-start[nx]]}}
+  cur=nx-1==i?i+p:p<.5?i:nx;
+  L.forEach((l,k)=>{const inn=k==nx&&p>0,on=k==i||inn;l.classList.toggle('on',on);if(!on)return;
+   const A=l.querySelector(':scope>img'),T=flows[k]||l.querySelector('.hd'),y=inn||jump?0:Math.max(0,Math.min(over[k],s-start[k]-.2));
+   l.style.zIndex=inn?2:1;
+   if(A)A.style.transform=inn?`scale(${(1.14-.14*p).toFixed(4)})`:p?`scale(${(1+p*.07).toFixed(4)})`:'';
+   const e=inn?(1-io(cl(p*1.3-.3)))*70:p?-p*60:0;
+   T.style.transform=`translateY(${(e-y*H).toFixed(1)}px)`;
+   T.style.opacity=inn?cl(p*2.2-1):cl(1-p*2);
+   if(k>1){const id=l.id,im=l.querySelector('.ph img'),F=inFull(id,W,H);let ov=1,B0;if(!(inn&&i==1)&&im.parentNode.style.maskImage)im.parentNode.style.maskImage=im.parentNode.style.webkitMaskImage='';
+    if(inn&&i==1){const c=strips.children[n],[bx,by,bw,bh]=box(c),q=bw/c.offsetWidth,B=inBtn(id,c.offsetWidth,c.offsetHeight),m=io(p);ov=cl(m*1.7);put(im,[mix(bx+B[0]*q,F[0],m),mix(by+B[1]*q,F[1],m),mix(B[2]*q,F[2],m)]);if(W<=760){const B=mix(by+(B0=inBtn(id,c.offsetWidth,c.offsetHeight))[1]*q+IH*B0[2]*q,F[1]+IH*F[2],m);im.parentNode.style.maskImage=im.parentNode.style.webkitMaskImage=`linear-gradient(#000 ${(B-190*m).toFixed(1)}px,transparent ${B.toFixed(1)}px)`}}
+    else put(im,zoom(F,inn?1.12-.12*p:1+p*.06,W,H));
+    l.style.setProperty('--ov',ov.toFixed(3))}
+   if(shades[k])shades[k].style.opacity=cl(y*1.5)*.84;
+   if(!inn)l.style.clipPath='';
+   if(sys[k]&&!past)tick(sys[k],W,H,t,dt)});
+  if(p>0&&L[nx]){const d=tr.f(W,H,p,L[nx],L[i],n);L[nx].style.clipPath=p>=1?'':`path("${d}")`;ep.setAttribute('d',d);ep.setAttribute('stroke',tr.c);ep.setAttribute('stroke-width',tr.w);ep.setAttribute('opacity',(tr.c2?1:.9)*cl(p*12)*cl((1-p)*6))}
+  else ep.setAttribute('d','');
+  /* the button's year and name ride along on top of the growing photo and fade out */
+  const gh=i==1&&p>0&&p<.62;ghost.style.visibility=gh?'visible':'hidden';
+  if(gh){const c=strips.children[n],[x,y,a,b]=box(c),q=a/c.offsetWidth,m=io(p),z=mix(q,1,m),f=cl(p/.6);if(ghostN!=n){ghostN=n;ghost.innerHTML=c.querySelector('small').outerHTML+c.querySelector('b').outerHTML}
+   ghost.style.width=mix(a,W,m)/z+'px';ghost.style.height=mix(b,H,m)/z+'px';ghost.style.transform=`translate(${mix(x,0,m)}px,${mix(y,0,m)}px) scale(${z})`;ghost.style.opacity=(1-f*f*(3-2*f)).toFixed(3);
+   ghost.firstChild.style.transform=`translateY(${(-14*f).toFixed(1)}px)`}
+  bars.forEach((b,k)=>{const j=k+2,v=s-start[j];b.style.setProperty('--f',v<0?0:cl(v/(hold[j]+(j<L.length-1?1:0))).toFixed(3))});
+  const c=Math.round(cur);
+  root.style.setProperty('--nav',INK[c]);root.style.setProperty('--ng',GND[c]);root.style.setProperty('--no',c>1?Math.max(c>8?.85:.55,!p?cl((s-start[c]-.3)*4):0):0);
+  $('nav').style.visibility=past||cur<.5?'hidden':'';
+ };
+ requestAnimationFrame(frame);
+}else sys.forEach((v,k)=>v&&tick(v,L[k].clientWidth,L[k].clientHeight,0,1));
+if(location.hash)go(location.hash.slice(1),'auto');
+addEventListener('hashchange',()=>go(location.hash.slice(1),'auto'));
+window.__site={start,hold,over};
+}
+</script>
+</body>
+</html>
